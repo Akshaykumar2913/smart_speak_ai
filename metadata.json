@@ -1,0 +1,7 @@
+{
+  "name": "Smart Speak - AI Communication Coach",
+  "description": "Master your speaking skills with real-time AI feedback, interactive practice sessions, and personalized fluency reports.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user-specific settings and aggregate stats.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "totalSessions": { "type": "integer" },
+        "avgScore": { "type": "number" },
+        "streak": { "type": "integer" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Session": {
+      "title": "Practice Session",
+      "description": "Stores a single speech practice session and its AI analysis.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "transcript": { "type": "string" },
+        "score": { "type": "number" },
+        "fluency": { "type": "number" },
+        "grammar": { "type": "number" },
+        "vocabulary": { "type": "number" },
+        "pronunciation": { "type": "number" },
+        "feedback": { "type": "string" },
+        "suggestions": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "transcript", "score"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "Practice session history"
+    }
+  }
+}
